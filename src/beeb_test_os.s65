@@ -11,11 +11,8 @@ model_master=false
 ;             012345678901234567890123456789
 ;             yyyymmdd-hhmmss-hash
 build_suffix="20240502-220819-4b280000"
-; (the above is the first commit for this repo)
+; (the above default is the first commit for this repo)
 
-enable_test_hardware=false
-enable_induce_nmi=true
-                
                 .endweak
 
                 .if (model_b?1:0)+(model_bplus?1:0)+(model_master?1:0)!=1
@@ -80,13 +77,6 @@ option_test_sw_banks_67=64
 
 ;-------------------------------------------------------------------------
 
-*=0
-                .if enable_test_hardware
-                .dsection test_hardware_zp
-                .endif
-
-;-------------------------------------------------------------------------
-
 *=$c000
 
                 .if model_b||model_bplus
@@ -100,9 +90,6 @@ option_test_sw_banks_67=64
                 .dsection data
                 ;.dsection memory_test_patterns
                 .dsection memory_test_error
-                .if enable_test_hardware
-                .dsection test_hardware
-                .endif
 
                 .elif model_master
 
@@ -110,9 +97,6 @@ option_test_sw_banks_67=64
                 .dsection user_interface
                 .dsection data
                 .dsection memory_test_error
-                .if enable_test_hardware
-                .dsection test_hardware
-                .endif
 
                 *=$fc00-(hazel_access_end-hazel_access_begin)
 hazel_access_begin:
@@ -534,9 +518,6 @@ main_menu_loop:
                 .handle_key key_e,teletext_engineering_test
                 .handle_key key_x,example_error
                 .handle_key key_f1,show_version
-                .if enable_test_hardware
-                .handle_key key_h,test_hardware_thunk
-                .endif
 
                 ; delay ~3,000 cycles
                 ldx #0
@@ -561,15 +542,6 @@ delay_loop:
                 
                 jmp main_menu_loop
 
-                .if enable_test_hardware
-test_hardware_thunk:
-                .test_key key_shift
-                bpl main_menu_loop
-                .test_key key_ctrl
-                bpl main_menu_loop
-                jmp test_hardware
-                .endif
-                
 set_mode_0:
                 .set_mode crtc_20KB,palette_mono,mode_0_ula_control
                 jmp main_menu_loop
@@ -1637,14 +1609,8 @@ nmi_entry_point:
 ;-------------------------------------------------------------------------
 
 irq_or_brk_entry_point:
-                ; if T1 IRQ is disabled, assume no RAM and IRQs
-                ; disabled. So BRK is the only way to get here.
-                bit system_via.ier
-                bvc brk_entry_point
-                .if enable_test_hardware
-                jmp test_hardware_handle_irq
-                .endif
-brk_entry_point:
+                ; the test ROM leaves IRQs disabled, so BRK is the
+                ; only way to get here.
                 clv
                 lda #2          ; 2=unexpected BRK
                 jmp other_error
@@ -1658,10 +1624,4 @@ brk_entry_point:
                 .word irq_or_brk_entry_point
                 .endsection
 
-;-------------------------------------------------------------------------
-
-                .if enable_test_hardware
-                .include "test_hardware.s65"
-                .endif
-                
 ;-------------------------------------------------------------------------
