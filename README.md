@@ -476,6 +476,8 @@ Row 1 will be `#`.
 
 OS ROM replacements for use with completely dead BBC:
 
+- UKWEBB.NET DIAG ROM: https://stardot.org.uk/forums/viewtopic.php?t=34026 
+
 - Troubleshooting ROM: https://stardot.org.uk/forums/viewtopic.php?p=139467#p139467
 
 - Diagnostic test ROM for BBC hardware: https://www.stardot.org.uk/forums/viewtopic.php?p=323010
