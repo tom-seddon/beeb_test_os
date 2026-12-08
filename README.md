@@ -203,16 +203,19 @@ ICs.
 # Non-memory problems
 
 If you get an error screen with a `!`, something surprising happened
-that isn't related to the memory test.
+that isn't related to the testing of the memory.
 
 The second row of text, a hex number, indicates the cause, one of the
 following values:
 
 - `01` - NMI occurred. Check for noisy NMI input to the CPU. Consider
   removing floppy disk controller and/or Econet hardware
-- `02` - `BRK` instruction encountered. The ROM does not execute any
-  BRK instructions during the memory test
-
+- `02` - IRQ occurred, or `BRK` instruction encountered. The ROM runs
+  with IRQs disabled, so you can probably assume this means a `BRK`
+  instruction was encountered. The ROM deliberately does not include
+  any `BRK` instructions, so this might suggest issues with the CPU
+  data bus and/or ROM
+  
 ----
 
 # Reference manual
@@ -467,10 +470,19 @@ Row 1 will be `#`.
 
 Same as the example memory test error display, but displays the ROM
 build version in rows 2 and 3, a 6-digit hex string that represents
-the specific version of the code that this ROM was built from - as per
-the .zip file name.
+the specific git commit that this ROM was built from - as per the .zip
+file name.
 
 Row 1 will be `#`.
+
+## Embedded ROM build info
+
+The full ROM build info can be seen towards the very end of the ROM
+(e.g., using a hex dump tool) as a string, ending 6 bytes before the
+end of the ROM.
+
+The build date, time and git commit are included, all as per the .zip
+file name.
 
 # Other testing tools
 
