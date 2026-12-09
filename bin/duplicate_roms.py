@@ -49,7 +49,7 @@ def auto_int(x): return int(x,0)
 def main(argv):
     parser=argparse.ArgumentParser()
     parser.add_argument('-o',dest='output_path',metavar='FOLDER',help='''output stuff to %(metavar)s''')
-    parser.add_argument('-n',dest='sizes',type=auto_int,action='append',metavar='SIZE',help='''make up some %(SIZE) KB ROMs and write to folder called %(SIZE) in output folder (if specified)''')
+    parser.add_argument('-n',dest='sizes',type=auto_int,action='append',metavar='SIZE',help='''make up some %(metavar)s KB ROMs and write to folder called %(metavar)s in output folder (if specified)''')
     parser.add_argument('paths',nargs='+',metavar='FILE',help='''read ROM(s) from %(metavar)s. Glob patterns will be expanded on Windows''')
     main2(parser.parse_args(argv))
 
