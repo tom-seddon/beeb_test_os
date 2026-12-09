@@ -130,5 +130,5 @@ ci_make_release:
 	$(SHELLCMD) git-build-suffix --fail-when-dirty-working-copy >/dev/null
 	cd "$(BUILD)" && echo "See $(_README_URL)" > README.txt
 	cd "$(BUILD)" && zip -9r "$(_ZIP)" 16 32 64 128 README.txt
-	gh release create "$(_NAME)" --notes "$(_README_URL)"
+	gh release create "$(_NAME)" --title "$(_NAME)" --notes "$(_README_URL)"
 	gh release upload "$(_NAME)" "$(BUILD)/$(_ZIP)"
