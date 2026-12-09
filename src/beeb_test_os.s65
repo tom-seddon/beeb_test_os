@@ -52,8 +52,10 @@ build_dd=xtoi(build_suffix,6)
                 .cerror build_suffix[8]!='-'
                 .cerror build_suffix[15]!='-'
 
-; first 32 bits of the commit hash.
-commit=xtoi(build_suffix,16)<<24|xtoi(build_suffix,18)<<16|xtoi(build_suffix,20)<<8|xtoi(build_suffix,22)<<0
+; first 6 digits of the commit hash.
+build_commit_hash_0=xtoi(build_suffix,16)
+build_commit_hash_1=xtoi(build_suffix,18)
+build_commit_hash_2=xtoi(build_suffix,20)
                 
 ;-------------------------------------------------------------------------
 
@@ -619,9 +621,9 @@ show_version:
 
                 bpl show_date
 show_commit:
-                lda #(commit>>24)&$ff
-                ldx #(commit>>16)&$ff
-                ldy #(commit>>8)&$ff
+                lda #build_commit_hash_0
+                ldx #build_commit_hash_1
+                ldy #build_commit_hash_2
                 jmp info_error
 
 show_date:
